@@ -1,26 +1,30 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import {lazy} from "react"
+import {Route, Routes, useLocation} from "react-router-dom"
+import {QueryClient, QueryClientProvider} from "react-query";
+import {Modal as ExerciseModal} from "./components/Exercise"
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+const ExercisesPage = lazy(() => import('pages/ExercisesPage'))
+
+const queryClient = new QueryClient()
+
+const App = () => {
+    let location = useLocation();
+
+    let state = location.state as { backgroundLocation?: Location };
+
+    return (
+        <QueryClientProvider client={queryClient}>
+            <Routes location={state?.backgroundLocation || location}>
+                <Route path="exercise" element={<ExercisesPage/>}>
+                    <Route path=":name" element={<p>test</p>}/>
+                </Route>
+            </Routes>
+            {state?.backgroundLocation &&
+                (<Routes>
+                    <Route path="exercise/:name" element={<ExerciseModal/>}/>
+                </Routes>)}
+        </QueryClientProvider>
+    );
 }
 
-export default App;
+export default App

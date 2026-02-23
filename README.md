@@ -1,6 +1,77 @@
-# Getting Started with Create React App
+# XFit v2 Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React-based frontend application for XFit, built with **React 18**, **TypeScript**, and **Mantine UI**.
+
+## Tech Stack
+
+| Technology | Version |
+|---|---|
+| React | ^18.2.0 |
+| TypeScript | ^4.7.4 |
+| Mantine UI | ^4.2.12 |
+| React Scripts (CRA) | 5.0.1 |
+
+## Prerequisites
+
+- **Node.js** >= 16
+- **npm** or **yarn**
+
+## Getting Started
+
+### Install dependencies
+
+```bash
+npm install
+```
+
+### Run the development server
+
+```bash
+npm start
+```
+
+Opens [http://localhost:3000](http://localhost:3000) in your browser. The page reloads on edits.
+
+### Run tests
+
+```bash
+npm test
+```
+
+Launches the test runner in interactive watch mode.
+
+### Build for production
+
+```bash
+npm run build
+```
+
+Creates an optimized production build in the `build/` folder.
+
+## Project Structure
+
+```
+xfit-v2-frontend/
+├── public/             # Static assets and HTML template
+│   ├── index.html
+│   ├── manifest.json
+│   └── robots.txt
+├── src/
+│   ├── App.tsx         # Root application component
+│   ├── App.css         # App styles
+│   ├── index.tsx       # Application entry point
+│   ├── index.css       # Global styles
+│   ├── reportWebVitals.ts
+│   └── setupTests.ts   # Test configuration
+├── package.json
+└── tsconfig.json
+```
+
+## Learn More
+
+- [React Documentation](https://reactjs.org/)
+- [Mantine UI Documentation](https://mantine.dev/)
+- [Create React App Documentation](https://facebook.github.io/create-react-app/docs/getting-started)
 
 ## Available Scripts
 
